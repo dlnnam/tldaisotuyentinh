@@ -4,8 +4,8 @@ description: "Website học liệu phục vụ giảng dạy và học tập h�
 lang: "vi"
 
 # Cập nhật url và baseurl theo repository GitHub Pages của bạn
-url: ""
-baseurl: ""
+url: "https://dlnnam.github.io"
+baseurl: "/tldaisotuyentinh"
 
 markdown: kramdown
 kramdown:
