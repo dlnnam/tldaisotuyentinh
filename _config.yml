@@ -1,0 +1,64 @@
+title: "Đại số tuyến tính"
+subtitle: "Linear Algebra — Học liệu đại học (MATa71312)"
+description: "Website học liệu phục vụ giảng dạy và học tập học phần Đại số tuyến tính (Mã HP: MATa71312), Khoa Toán, Trường Sư phạm, Trường Đại học Vinh."
+lang: "vi"
+
+# Cập nhật url và baseurl theo repository GitHub Pages của bạn
+url: ""
+baseurl: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  syntax_highlighter: rouge
+
+permalink: pretty
+
+collections:
+  linear_algebra:
+    output: true
+    permalink: /contents/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+  - scope:
+      path: ""
+      type: "linear_algebra"
+    values:
+      layout: "lesson"
+      math: true
+
+navigation:
+  - title: "Trang chủ"
+    url: "/"
+  - title: "Giới thiệu"
+    url: "/about/"
+  - title: "Nội dung"
+    url: "/contents/"
+  - title: "Tài liệu tham khảo"
+    url: "/references/"
+
+course:
+  code: "MATa71312"
+  name_vi: "Đại số tuyến tính"
+  name_en: "Linear Algebra"
+  credits: 3
+  chapters_count: 5
+  institution: "Khoa Toán, Trường Sư phạm, Trường Đại học Vinh"
+  address: "182 Lê Duẩn, Thành phố Vinh, Tỉnh Nghệ An"
+  lead_instructor: "TS. Nguyễn Quốc Thơ"
+  lead_email: "thont@vinhuni.edu.vn"
+  lead_phone: "0903433699"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .sass-cache
+  - .jekyll-cache

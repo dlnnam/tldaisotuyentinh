@@ -1,0 +1,38 @@
+{% assign all_lessons = "" | split: "" %}
+{% for ch in site.data.chapters %}
+  {% for ls in ch.lessons %}
+    {% assign all_lessons = all_lessons | push: ls %}
+  {% endfor %}
+{% endfor %}
+
+{% assign prev_lesson = nil %}
+{% assign next_lesson = nil %}
+{% assign found_current = false %}
+
+{% for ls in all_lessons %}
+  {% if ls.url == page.url %}
+    {% assign found_current = true %}
+  {% elsif found_current == false %}
+    {% assign prev_lesson = ls %}
+  {% elsif next_lesson == nil %}
+    {% assign next_lesson = ls %}
+  {% endif %}
+{% endfor %}
+
+<nav class="lesson-nav" aria-label="Điều hướng bài học">
+  {% if prev_lesson %}
+    <a class="lesson-nav-link prev" href="{{ prev_lesson.url | relative_url }}">
+      <span class="dir">← Bài trước</span>
+      <span class="title">{{ prev_lesson.title }}</span>
+    </a>
+  {% else %}
+    <span class="lesson-nav-link disabled"></span>
+  {% endif %}
+
+  {% if next_lesson %}
+    <a class="lesson-nav-link next" href="{{ next_lesson.url | relative_url }}">
+      <span class="dir">Bài tiếp theo →</span>
+      <span class="title">{{ next_lesson.title }}</span>
+    </a>
+  {% endif %}
+</nav>

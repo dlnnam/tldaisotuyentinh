@@ -1,0 +1,74 @@
+mjx-container[jax="CHTML"][display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.5rem 0;
+  margin: 1rem 0;
+}
+
+.prose {
+  font-size: 1.03rem;
+}
+
+.prose h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.55rem;
+}
+
+.prose h3 {
+  margin-top: 1.6rem;
+  font-size: 1.2rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.94rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--surface-alt);
+  font-weight: 600;
+}
+
+.math-block {
+  border-radius: 12px;
+  padding: 1.1rem 1.35rem;
+  margin: 1.4rem 0;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.math-block.definition,
+.math-block.theorem {
+  background: var(--theorem-bg);
+  border-left: 4px solid var(--theorem-border);
+}
+
+.math-block.example {
+  background: var(--example-bg);
+  border-left: 4px solid var(--example-border);
+}
+
+.math-block-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.4rem;
+  color: var(--accent);
+}

@@ -1,0 +1,42 @@
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">ℝⁿ</span>
+      <span class="brand-text">
+        <strong class="brand-title">Đại số tuyến tính</strong>
+        <span class="brand-sub">Linear Algebra · {{ site.course.code }}</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        {% for item in site.navigation %}
+          {% assign item_url = item.url | relative_url %}
+          {% assign is_active = false %}
+          {% if item.url == '/' and page.url == '/' %}
+            {% assign is_active = true %}
+          {% elsif item.url != '/' and page.url contains item.url %}
+            {% assign is_active = true %}
+          {% endif %}
+          <a class="nav-link{% if is_active %} is-active{% endif %}" href="{{ item_url }}">{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Chuyển chế độ sáng/tối" title="Chuyển chế độ sáng/tối">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu điều hướng">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Điều hướng di động" hidden>
+    <div class="container">
+      {% for item in site.navigation %}
+        <a class="mobile-nav-link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+</header>

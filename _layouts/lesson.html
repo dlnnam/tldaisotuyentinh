@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="lesson-article">
+  {% include breadcrumb.html %}
+
+  <header class="lesson-header">
+    {% if page.chapter_title %}
+      <p class="lesson-chapter-label">{{ page.chapter_title }}</p>
+    {% endif %}
+    <h1 class="lesson-title">{{ page.title }}</h1>
+  </header>
+
+  <div class="lesson-layout">
+    <div class="prose lesson-body" id="lesson-content">
+      {{ content }}
+    </div>
+    {% include toc.html %}
+  </div>
+
+  {% include lesson-nav.html %}
+</article>

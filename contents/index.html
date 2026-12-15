@@ -1,0 +1,28 @@
+---
+layout: page
+title: "Nội dung học liệu"
+subtitle: "Cấu trúc phân cấp: Nội dung → Chương → Bài học"
+---
+
+<div class="search-box">
+  <label for="lesson-search" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;">Tìm kiếm bài học</label>
+  <input type="search" id="lesson-search" class="search-input" placeholder="Tìm kiếm chương hoặc bài học (ví dụ: ma trận, Gauss, không gian vectơ)...">
+</div>
+
+<div class="chapter-accordion">
+  {% for ch in site.data.chapters %}
+    <details class="chapter-item" id="{{ ch.id }}" data-chapter-title="{{ ch.title }}" {% if ch.number == 1 %}open{% endif %}>
+      <summary class="chapter-summary">
+        <span>{{ ch.title }}</span>
+        <span class="chapter-meta">{{ ch.lessons.size }} bài học</span>
+      </summary>
+      <ul class="lesson-list">
+        {% for ls in ch.lessons %}
+          <li>
+            <a href="{{ ls.url | relative_url }}">{{ ls.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</div>

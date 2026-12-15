@@ -1,0 +1,13 @@
+<nav class="breadcrumb" aria-label="Đường dẫn phân cấp">
+  <a href="{{ '/' | relative_url }}">Trang chủ</a>
+  <span class="sep">/</span>
+  <a href="{{ '/contents/' | relative_url }}">Nội dung</a>
+  {% if page.chapter_title %}
+    <span class="sep">/</span>
+    <a href="{{ '/contents/' | relative_url }}#{{ page.chapter_id }}">{{ page.chapter_title }}</a>
+  {% endif %}
+  {% if page.title %}
+    <span class="sep">/</span>
+    <span class="current" aria-current="page">{{ page.title }}</span>
+  {% endif %}
+</nav>
